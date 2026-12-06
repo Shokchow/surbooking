@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Surbooking">
-<script>window.SURBOOKING_WEB_PAGE = '0.99.2'; window.SURBOOKING_ASSET_V = '0.99.2';
+<script>window.SURBOOKING_WEB_PAGE = '0.99.3'; window.SURBOOKING_ASSET_V = '0.99.3';
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) window.addEventListener('load', function () {
   navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
     var seen = []; try { seen = performance.getEntriesByType('resource').map(function (e) { return e.name; }); } catch (e) { /* rien */ }
@@ -62,7 +62,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       <dt>Families</dt><dd>Every card belongs to a family (Instinct, Armor, Scrounge, Mutation, Cryo, Multiplication, Faith, Sacrifice). A card's “Combo” line tells you what it combines with.</dd>
       <dt>Specialization</dt><dd>White 1 point, green 2, blue 3, purple 4, orange 5; reds belong to no family and give none; a fused card keeps the points of both its cards (see Fusion). Each family has three tiers, at 4, 8 and 16 points, which stack: the first is a small bonus, the third changes how you play. A fourth, at 36 points, is for the most stubborn: it takes a deck almost entirely from one family, and is mostly reached in the final. Only your two strongest families are active (main and secondary); a third family stays dormant until it overtakes them. Rivals specialize too: your boss uses it against you.</dd>
       <dt>Low blows</dt><dd>In the Greenhouse and the Menagerie, a few green cards with no family slip into the booster packs: Elbow Jab, Trip, False Testimony, Bribe. Weak against a monster, they are strong against a candidate, in duels and in the final. They count toward no family. The other candidates draft them too, and play them against you. Several low blows grow stronger, outside the two-family limit: at 2, Sneaky (a low blow is in your hand on the first turn of each duel and of the final); at 3, Devious (your first low blow each turn costs nothing against a candidate); at 5, Scoundrel (their effect is doubled against a candidate).</dd>
-      <dt>Orange and red</dt><dd>The two top rarities: orange is legendary, red is mythic. Three oranges per family, one at the end of each line; an orange also comes from 2 identical purples, and counts for 5 family points: a single one can unlock a tier right before the duel. Eight reds, with no family: they give no points, fit every deck and Exhaust once played. They are counters: they remove your negative effects, destroy the opposing Block, heal, or strip the opponent's Strength, Fervor and Rabbits. They only exist in final boosters. Oranges and reds don't fuse.</dd>
+      <dt>Orange and red</dt><dd>The two top rarities: orange is legendary, red is mythic. Three oranges per family, one at the end of each line; an orange also comes from 2 identical purples, and counts for 5 family points: a single one can unlock a tier right before the duel. Eight reds, with no family: they give no points, fit every deck and Exhaust once played. They are counters: they reduce your negative effects, destroy or chip the opposing Block, heal, or cut the opponent's Strength, Fervor and Rabbits in half. They only exist in final boosters. Oranges and reds don't fuse.</dd>
       <dt>Final boss</dt><dd>The deck always comes from the other finalist, but the final has four faces, drawn at random and announced before the final draft. The candidate (4 times in 10): the winner of the other duel, as is. The mutated candidate (1 time in 4): at the end of each of their turns, their most expensive card duplicates into their hand; Frozen, they don't proliferate. The escaped monster (1 time in 4): the Mother, with the other finalist's deck and animal cards; she spawns an offspring every two turns, her offspring follow her into cryo, but each offspring killed sends her into a fury. EDEN (1 time in 10): she disqualifies the other finalist, keeps their deck and replaces its basic cards with protocols that drain your energy, make you discard or invent a rule mid-combat (Austerity, Tax, Quota, Flat Rate), from turn one.</dd>
       <dt>Final</dt><dd>After the last floor, two candidates remain: you, and the winner of the other duel at your table. First, a head-to-head draft: each of you opens a 4-card pack (a red with no family, an orange, a purple and a blue, from three different families), takes a card and passes the rest to the other, up to 4 picks each. Your opponent is announced before this draft: whatever you leave them, they will play. Then a single duel, with HP restored. For now the opponent is a bot playing the other finalist's deck, with 700 HP against your 336 (before your class modifier, which applies to both: 103% for the Candidate) to make up for playing worse than a human. The winner takes the last seat; the loser finishes second.</dd>
       <dt>Bonus act</dt><dd>After a final won solo (not live, not in the daily session), EDEN offers to send you down to the engine room, if you want: a lightning draft (12 blue and purple cards and one orange; you keep 3), then a single duel, at full HP, in the reactor leak (at the start of each of your turns, +1 Radiation for you and for him), against the former co-pilot, who plays the deck of a real recorded final winner (or, failing that, your final opponent’s). Win it and the ship takes off; losing doesn’t cost you your seat. The act gives no extra wardrobe points and isn’t counted in the statistics.</dd>
@@ -111,12 +111,12 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 <div class="sas" id="sas" aria-hidden="true"><i class="sas-door l"></i><i class="sas-door r"></i></div>
 <div class="banner" id="banner" aria-hidden="true"></div>
 
-<script src="code/2df9e25618cc.js"></script>
+<script src="code/6b1a2f079f1a.js"></script>
 <script src="code/f6a04421a42b.js"></script>
 <script src="code/03eada773dc1.js"></script>
 <script src="code/f4cd29eff7d4.js"></script>
 <script src="code/fb59b0b80b8a.js"></script>
-<script src="code/bcc78be196a2.js"></script>
+<script src="code/cdc6b7496718.js"></script>
 
 </body>
 </html>
