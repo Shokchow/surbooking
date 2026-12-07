@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Surbooking">
-<script>window.SURBOOKING_WEB_PAGE = '0.99.4'; window.SURBOOKING_ASSET_V = '0.99.4';
+<script>window.SURBOOKING_WEB_PAGE = '0.99.5'; window.SURBOOKING_ASSET_V = '0.99.5';
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) window.addEventListener('load', function () {
   navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
     var seen = []; try { seen = performance.getEntriesByType('resource').map(function (e) { return e.name; }); } catch (e) { /* rien */ }
@@ -28,7 +28,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 <script src="code/6dfdd2ed77e4.js"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="code/3977e0630899.css">
+<link rel="stylesheet" href="code/7998a794f0bb.css">
 
 <div class="world" id="world" aria-hidden="true"></div>
 <!-- 0.90 (audit C 1.1) : téléphone couché, trop bas pour le combat (la main recouvrait « Fin du tour », la scène sortait de l'écran) -->
@@ -89,7 +89,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       <dt>Duel</dt><dd>The first encounter of each floor, right after the draft, against the candidate sitting across from you, with the cards they just drafted, their basic cards and their deck from earlier floors. They arrive at full HP, like you. Their intents are hidden. You go first, with 4 cards and 2 energy on turn one; they get 4 cards on their first turn (the same rule as live play, so going first doesn't decide the duel). After the 15th turn, whoever has lost the larger share of their max HP loses. Winning a duel restores 25% of your max HP.</dd>
       <dt>Floor boss</dt><dd>The last encounter of each floor: a lone monster with visible intents. Quarantine: the <b>scapegoat</b>, which chews up your most expensive card (discarded at the start of your turn), or Gaston the bull, who telegraphs his charge. Stable: <b>Dolly</b>, the irradiated ewe who clones herself, or the cleaning unit RX-7. Greenhouse: the <b>giant flytrap</b>, whose vines drain 1 energy from you and which digests to heal (blocked by Radiation or Freeze), or Teddy the mutant bear, or the Serpent, who offers you an apple. Menagerie: <b>the Mother</b>, the Chimera, or the Tank Leviathan, which swallows you. You must beat it to move up.</dd>
       <dt>Rabbits</dt><dd>Multiplication keeps its Rabbits in a single card, “Rabbits ×N”, in your hand. Some cards create them, others double or triple them. Played as is (0 energy), it lands a single hit for 2 damage per Rabbit, then the stack is spent: Strength, Barbed Wire and thorns only count once. Some cards release them differently: they create Rabbits first, and hit harder per Rabbit (3 damage, 4 with Long Teeth). If you don't play it, the stack stays in your hand next turn (you still draw 5 cards): release now, or hold to multiply. It never exceeds 100 Rabbits.</dd>
-      <dt>Offering</dt><dd>Faith cards that “offer a card” have you choose another card in your hand: it is removed from combat and gives you Fervor according to its rarity (basic card 4, white 6, green 8, blue 10, purple 12, orange 14, red 16; a stack of Rabbits: 2 per Rabbit). A card you couldn't have paid for makes a fine offering.</dd>
+      <dt>Offering</dt><dd>Faith cards that “offer a card” have you choose another card in your hand: it goes to your discard pile, from which it will come back, and gives you Fervor according to its rarity (basic card 4, white 6, green 8, blue 10, purple 12, orange 14, red 16; a stack of Rabbits: 2 per Rabbit, and the stack is lost). A card you couldn't have paid for makes a fine offering.</dd>
       <dt>Fervor</dt><dd>It is added to the first hit of your next attack, then drops back to zero. It is not lost from one turn to the next. A card that offers then strikes (Offering, Paschal Lamb, Fatted Calf, Hecatomb) does not benefit from the Fervor it gives: that Fervor waits for the next attack. While it waits, a white halo surrounds whoever holds it.</dd>
       <dt>Act of Faith</dt><dd>The top card of your draw pile is played for free, sight unseen, on the same target. If it can't be played, it is discarded. An Offering played this way picks the card it offers by itself.</dd>
       <dt>Sacrifice</dt><dd>Some cards cost a percentage of your max HP: the number of HP is written on the card in your hand. They cannot kill you: you cannot play them without enough HP. Blood Spilled rises by the percentage your cards take from you (a 5% card raises it by 5, on every floor); some cards strike or protect you according to it, and each HP healed lowers it by 1. Raw (at half your HP or less) and at death's door (at a quarter or less), some cards are stronger.</dd>
@@ -111,12 +111,12 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 <div class="sas" id="sas" aria-hidden="true"><i class="sas-door l"></i><i class="sas-door r"></i></div>
 <div class="banner" id="banner" aria-hidden="true"></div>
 
-<script src="code/7e207d6ca028.js"></script>
+<script src="code/d589dd0658e1.js"></script>
 <script src="code/f6a04421a42b.js"></script>
 <script src="code/03eada773dc1.js"></script>
 <script src="code/f4cd29eff7d4.js"></script>
 <script src="code/fb59b0b80b8a.js"></script>
-<script src="code/d910ce3e7775.js"></script>
+<script src="code/677c3ddac719.js"></script>
 
 </body>
 </html>
