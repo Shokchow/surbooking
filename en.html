@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Surbooking">
-<script>window.SURBOOKING_WEB_PAGE = '0.99.5'; window.SURBOOKING_ASSET_V = '0.99.5';
+<script>window.SURBOOKING_WEB_PAGE = '0.99.6'; window.SURBOOKING_ASSET_V = '0.99.6';
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) window.addEventListener('load', function () {
   navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
     var seen = []; try { seen = performance.getEntriesByType('resource').map(function (e) { return e.name; }); } catch (e) { /* rien */ }
@@ -28,7 +28,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 <script src="code/6dfdd2ed77e4.js"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="code/7998a794f0bb.css">
+<link rel="stylesheet" href="code/403217f17f5c.css">
 
 <div class="world" id="world" aria-hidden="true"></div>
 <!-- 0.90 (audit C 1.1) : téléphone couché, trop bas pour le combat (la main recouvrait « Fin du tour », la scène sortait de l'écran) -->
@@ -38,7 +38,6 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
   <header class="eden" aria-label="EDEN, Evacuation Directive for Endangered Nature: the voice of the ark">
     <span class="eden-tag"><span class="eye" id="eye" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="eden-name">EDEN</span></span>
-    <p id="eden-line" aria-live="polite"></p>
     <span class="eden-tools"><span class="mod-tools" id="mod-tools"></span>
     <button type="button" class="voice-btn" id="voice-btn" aria-pressed="false" aria-label="EDEN's voice" title="Turn on EDEN’s voice" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"></path><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"></path></svg></button>
     <button type="button" class="voice-btn pause-btn" id="pause-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Game menu" title="Menu (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"></path></svg></button></span>
@@ -51,7 +50,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     <dl>
       <dt>Story</dt><dd>Radiation has made the planet uninhabitable. Unwanted side effect: some irradiated animals clone themselves, and those are the ones you meet in the last sections. The ark The Last Seat carries two healthy animals per species and a single human seat. Its AI, EDEN, has thawed out 32 candidates for that seat: welcome to Surbooking. Each floor is a section of the ark, from Quarantine to the Menagerie, then the arena, just below the cockpit. Rejects go back to cryosleep. The rest, EDEN will tell the last passenger.<br><button type="button" class="ghost" id="story-reset">Show the intro again</button></dd>
       <dt>EDEN</dt><dd>She speaks over the ark's loudspeakers: her lines appear as subtitles, then fade; the history stays in the combat log. The speaker button, top right, mutes or unmutes her voice; she speaks by default, and your choice is remembered.</dd>
-      <dt>Rooms</dt><dd>After each combat you win, a single room, drawn at random: shop, chest or event (?). Some events are tempting offers paid for in HP or tickets: laboratory, black market, cracked tank, nurse, training room, complaints desk (swap a white for a white of your main family, 10 tickets), EDEN's bet (stake 10 tickets: EDEN pays you 30 if you win the next combat within her turn target) and decontamination shower (incinerate a basic card, 6 HP). One time in three, behind the (?) door, it’s an EDEN appointment: a short scene, two or three choices, each showing what it costs and what it gives; the same scene never comes back within a run.</dd>
+      <dt>Rooms</dt><dd>After each combat you win, a layover: three airlocks, three different rooms, and you go through only one. The open airlock leads to the ordinary room. The toll airlock (tickets or HP) and the danger-zone airlock (the next combat has 25% more HP) lead to the room in first class, which is more generous. In a room, one choice only. The level of the rooms is the level of the floor, from 1 to 4: at each level they give more (bigger heals, rarer cards, more tickets, Block or Strength), and their HP prices follow your HP. Behind the “?”, an EDEN appointment: a short scene, two or three choices, each showing what it costs and what it gives; the same scene never comes back within a run.</dd>
       <dt>Tickets</dt><dd>10 per combat won, plus 5 if you win within the turn target (shown top right during combat), plus 5 if you lose no HP. They don't count toward the score.</dd>
       <dt>Basic cards</dt><dd>8 cards given by your class: 4 attacks and 4 defenses (Candidate: 4 Bare Fists for 4 damage and 4 Dodges for 4 Block). You own them from the start; they can't be drafted, don't fuse, count toward no family and aren't low blows.</dd>
       <dt>Turbulence</dt><dd>Difficulty levels, solo only (live play and the daily session stay at base level). Winning the final unlocks level 1, then each win at your highest level unlocks the next, up to 20. You pick the level on the class screen; each one adds its constraint to the previous ones (1: monsters +10% HP; 2: floor bosses +15% HP; 3: candidates across from you +10% HP; 4: healing −25%; 5: monsters +10% damage; 6: monsters +1 Strength at the start of combat; 7: one fewer card on turn one; 8: candidates across from you +1 Strength; 9: each floor starts at 95% HP; 10: final opponent +15% HP; 11: monsters start combat with Block, 6 in quarantine and 2 more per floor; 12: half as many tickets per win; 13: shop +50%; 14: monsters another +15% damage; 15: 1 less energy on turn one against monsters; 16: monsters another +20% HP; 17: the floor boss gains 1 Strength every two turns, unless frozen; 18: each floor starts at 85% HP; 19: candidates across from you another +20% HP and +1 Strength; 20: final opponent another +20% HP and 2 Strength) and earns 10% more wardrobe points.</dd>
@@ -111,12 +110,12 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 <div class="sas" id="sas" aria-hidden="true"><i class="sas-door l"></i><i class="sas-door r"></i></div>
 <div class="banner" id="banner" aria-hidden="true"></div>
 
-<script src="code/d589dd0658e1.js"></script>
+<script src="code/ef1ff7e65e8b.js"></script>
 <script src="code/f6a04421a42b.js"></script>
 <script src="code/03eada773dc1.js"></script>
-<script src="code/f4cd29eff7d4.js"></script>
-<script src="code/fb59b0b80b8a.js"></script>
-<script src="code/677c3ddac719.js"></script>
+<script src="code/d3d72e36d8fb.js"></script>
+<script src="code/1d101f9d1b81.js"></script>
+<script src="code/c378e2bd3178.js"></script>
 
 </body>
 </html>

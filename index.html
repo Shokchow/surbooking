@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Surbooking">
-<script>window.SURBOOKING_WEB_PAGE = '0.99.5'; window.SURBOOKING_ASSET_V = '0.99.5';
+<script>window.SURBOOKING_WEB_PAGE = '0.99.6'; window.SURBOOKING_ASSET_V = '0.99.6';
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) window.addEventListener('load', function () {
   navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
     var seen = []; try { seen = performance.getEntriesByType('resource').map(function (e) { return e.name; }); } catch (e) { /* rien */ }
@@ -27,7 +27,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 </script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="code/7998a794f0bb.css">
+<link rel="stylesheet" href="code/403217f17f5c.css">
 
 <div class="world" id="world" aria-hidden="true"></div>
 <!-- 0.90 (audit C 1.1) : téléphone couché, trop bas pour le combat (la main recouvrait « Fin du tour », la scène sortait de l'écran) -->
@@ -37,7 +37,6 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
   <header class="eden" aria-label="ÉDEN, Évacuation Des Espèces Nécessaires : la voix de l’arche">
     <span class="eden-tag"><span class="eye" id="eye" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="eden-name">ÉDEN</span></span>
-    <p id="eden-line" aria-live="polite"></p>
     <span class="eden-tools"><span class="mod-tools" id="mod-tools"></span>
     <button type="button" class="voice-btn" id="voice-btn" aria-pressed="false" aria-label="Voix d’ÉDEN" title="Activer la voix d’ÉDEN" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"></path><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"></path></svg></button>
     <button type="button" class="voice-btn pause-btn" id="pause-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Menu du jeu" title="Menu (Échap)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"></path></svg></button></span>
@@ -50,7 +49,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     <dl>
       <dt>Histoire</dt><dd>Les radiations ont rendu la planète inhabitable. Effet secondaire indésirable : certains animaux irradiés se clonent seuls, et ce sont eux qu’on croise dans les dernières sections. L’arche La Dernière Place emporte deux animaux sains par espèce et une seule place humaine. Son IA, ÉDEN, a décongelé 32 postulants pour ce siège : c’est le surbooking. Chaque étage est une section de l’arche, de la quarantaine à la ménagerie, puis l’arène, juste sous le poste de pilotage. Les recalés retournent en cryogénie. Le reste, ÉDEN le dira au dernier passager.<br><button type="button" class="ghost" id="story-reset">Réafficher l’introduction</button></dd>
       <dt>ÉDEN</dt><dd>Elle parle dans les haut-parleurs de l’arche : ses répliques s’affichent en sous-titres, puis s’estompent ; l’historique reste dans le journal de combat. Le bouton haut-parleur, en haut à droite, coupe ou rallume sa voix ; elle parle par défaut, et votre choix est gardé.</dd>
-      <dt>Salles</dt><dd>Après chaque combat gagné, une seule salle, tirée au hasard : boutique, coffre ou événement (?). Certains événements sont des offres intéressantes qui se paient en PV ou en tickets : laboratoire, marché noir, cuve fissurée, infirmier, salle d’entraînement, bureau des réclamations (une blanche échangée contre une blanche de votre famille principale, 10 tickets), pari d’ÉDEN (misez 10 tickets : ÉDEN vous en rend 30 si vous gagnez le combat suivant sans dépasser son objectif de tours) et douche de décontamination (une carte de base incinérée, 6 PV). Une fois sur trois, derrière la porte (?), c’est un rendez-vous d’ÉDEN : une courte scène, deux ou trois choix, chacun avec ce qu’il coûte et rapporte ; une même scène ne revient pas dans une partie.</dd>
+      <dt>Salles</dt><dd>Après chaque combat gagné, une escale : trois sas, trois salles différentes, et vous n’en passez qu’un. Le sas ouvert mène à la salle ordinaire. Le sas à péage (des tickets ou des PV) et le sas en zone de danger (le combat suivant a 25 % de PV en plus) mènent à la salle en première classe, plus généreuse. Dans une salle, un seul choix. Le niveau des salles est celui de l’étage, de 1 à 4 : à chaque niveau elles donnent plus (des soins plus gros, des cartes plus rares, plus de tickets, d’armure ou de Force), et leurs prix en PV suivent vos PV. Derrière le « ? », un rendez-vous d’ÉDEN : une courte scène, deux ou trois choix, chacun avec ce qu’il coûte et rapporte ; une même scène ne revient pas dans une partie.</dd>
       <dt>Tickets</dt><dd>10 par combat gagné, plus 5 si vous gagnez sans dépasser l’objectif de tours (affiché en haut à droite pendant le combat), plus 5 sans perdre de PV. Ils ne comptent pas dans le score.</dd>
       <dt>Cartes de base</dt><dd>8 cartes données par votre classe : 4 d’attaque et 4 de défense (le Postulant : 4 Poings nus à 4 dégâts et 4 Esquives à 4 d'armure). On les possède dès le départ ; elles ne se draftent pas, ne fusionnent pas, ne comptent pour aucune famille et ne sont pas des coups bas.</dd>
       <dt>Turbulences</dt><dd>Les niveaux de difficulté, en solo seulement (le direct et la session du jour restent au niveau de base). Gagner la finale ouvre le niveau 1, puis chaque victoire au plus haut niveau ouvre le suivant, jusqu’à 20. Le niveau se choisit sur l’écran des classes ; chacun ajoute sa contrainte à celles d’avant (1 : monstres +10 % PV ; 2 : boss d’étage +15 % PV ; 3 : postulantes d’en face +10 % PV ; 4 : soins −25 % ; 5 : monstres +10 % de dégâts ; 6 : monstres +1 Force au début du combat ; 7 : une carte de moins au premier tour ; 8 : postulantes d’en face +1 Force ; 9 : chaque étage commence à 95 % des PV ; 10 : adversaire de finale +15 % PV ; 11 : monstres avec de l’armure au début du combat, 6 à la quarantaine et 2 de plus par étage ; 12 : moitié moins de tickets par victoire ; 13 : boutique +50 % ; 14 : monstres encore +15 % de dégâts ; 15 : 1 énergie de moins au premier tour contre des monstres ; 16 : monstres encore +20 % PV ; 17 : le boss d’étage gagne 1 Force tous les deux tours, sauf gelé ; 18 : chaque étage commence à 85 % des PV ; 19 : postulantes d’en face encore +20 % PV et +1 Force ; 20 : adversaire de finale encore +20 % PV et 2 Force) et rapporte 10 % de points du vestiaire en plus.</dd>
@@ -110,12 +109,12 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 <div class="sas" id="sas" aria-hidden="true"><i class="sas-door l"></i><i class="sas-door r"></i></div>
 <div class="banner" id="banner" aria-hidden="true"></div>
 
-<script src="code/ddc5e91e534e.js"></script>
+<script src="code/f663130b5ca2.js"></script>
 <script src="code/fc82d597fb78.js"></script>
 <script src="code/4f570a43d97d.js"></script>
-<script src="code/9f942c9d3a06.js"></script>
-<script src="code/f6d4a528d38f.js"></script>
-<script src="code/979f625b6abe.js"></script>
+<script src="code/9f260bec1256.js"></script>
+<script src="code/9a8166c1a80c.js"></script>
+<script src="code/1dd2ae356bd2.js"></script>
 
 </body>
 </html>
